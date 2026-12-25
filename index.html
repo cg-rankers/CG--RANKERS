@@ -3,11 +3,144 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CG Rankers</title>
+<title>CG Rankers - Online Learning Platform</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#f4f7fc;color:#172b4d}
+header{background:#102a43;color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:bold;color:#f4b942}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:#f4b942}
+.login{background:#f4b942;color:#102a43;padding:11px 18px;border-radius:6px;text-decoration:none;font-weight:bold}
+.hero{background:linear-gradient(120deg,#102a43,#1769aa);color:white;text-align:center;padding:85px 20px}
+.hero h1{font-size:40px;margin-bottom:15px}
+.hero p{font-size:17px;line-height:1.8}
+.btn{display:inline-block;margin:20px 7px 0;padding:13px 24px;border-radius:7px;text-decoration:none;font-weight:bold;background:#f4b942;color:#102a43}
+.btn2{background:white;color:#1769aa}
+.container{max-width:1100px;margin:55px auto;padding:0 18px;scroll-margin-top:20px}
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{font-size:28px}
+.heading p{color:#64748b;margin-top:9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.card{background:white;padding:25px 18px;text-align:center;border-radius:12px;box-shadow:0 4px 16px #0000000d;border:1px solid #e8edf5}
+.emoji{font-size:38px}
+.card h3{margin:14px 0 8px}
+.card p{color:#64748b;font-size:14px;line-height:1.7}
+.card a{display:inline-block;margin-top:15px;color:#1769aa;font-weight:bold;text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-top:30px}
+.stat{background:white;padding:22px;text-align:center;border-radius:10px}
+.stat h2{color:#1769aa;font-size:28px}
+.stat p{color:#64748b;margin-top:6px}
+.notice{background:#fff8e6;padding:20px;border-left:5px solid #f4b942;border-radius:8px;line-height:1.8}
+footer{background:#102a43;color:white;text-align:center;padding:35px 15px;margin-top:50px}
+footer p{margin-top:10px;color:#d8e2ec}
+@media(max-width:600px){
+header{justify-content:center;text-align:center}
+nav{justify-content:center}
+.hero h1{font-size:30px}
+}
+</style>
 </head>
+
 <body>
-<h1>CG RANKERS</h1>
-<h2>Learn Today, Lead Tomorrow</h2>
-<p>आपका ऑनलाइन शिक्षा प्लेटफॉर्म</p>
+
+<header>
+  <div class="logo">CG RANKERS</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#courses">Courses</a>
+    <a href="#notes">Notes</a>
+    <a href="#test">Mock Test</a>
+    <a href="#about">About</a>
+  </nav>
+  <a class="login" href="#login">Login / Register</a>
+</header>
+
+<section class="hero" id="home">
+  <h1>Welcome to CG Rankers</h1>
+  <p>Learn Today, Lead Tomorrow</p>
+  <p>प्रतियोगी परीक्षाओं की तैयारी अब एक ही प्लेटफॉर्म पर।</p>
+  <a href="#courses" class="btn">Explore Courses</a>
+  <a href="#login" class="btn btn2">Student Login</a>
+</section>
+
+<section class="container">
+  <div class="heading">
+    <h2>Our Platform</h2>
+    <p>आपकी सफलता के लिए जरूरी सुविधाएँ</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><h2>01</h2><p>Online Courses</p></div>
+    <div class="stat"><h2>02</h2><p>Study Materials</p></div>
+    <div class="stat"><h2>03</h2><p>Mock Tests</p></div>
+    <div class="stat"><h2>04</h2><p>Exam Preparation</p></div>
+  </div>
+</section>
+
+<section class="container" id="courses">
+  <div class="heading">
+    <h2>Our Courses</h2>
+    <p>अपनी परीक्षा के अनुसार कोर्स चुनें</p>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="emoji">🏛️</div><h3>CGPSC</h3><p>Prelims और Mains की तैयारी</p><a href="#login">Explore →</a></div>
+    <div class="card"><div class="emoji">📚</div><h3>CG Vyapam</h3><p>छत्तीसगढ़ व्यापम परीक्षाएँ</p><a href="#login">Explore →</a></div>
+    <div class="card"><div class="emoji">🚆</div><h3>Railway</h3><p>RRB NTPC और Group D</p><a href="#login">Explore →</a></div>
+    <div class="card"><div class="emoji">🏦</div><h3>Banking</h3><p>IBPS और अन्य बैंकिंग परीक्षाएँ</p><a href="#login">Explore →</a></div>
+    <div class="card"><div class="emoji">📝</div><h3>SSC</h3><p>SSC और अन्य प्रतियोगी परीक्षाएँ</p><a href="#login">Explore →</a></div>
+  </div>
+</section>
+
+<section class="container" id="notes">
+  <div class="heading">
+    <h2>Study Materials</h2>
+    <p>पढ़ाई के लिए महत्वपूर्ण संसाधन</p>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="emoji">📖</div><h3>Study Notes</h3><p>PDF और लिखित नोट्स</p></div>
+    <div class="card"><div class="emoji">📰</div><h3>Current Affairs</h3><p>दैनिक और मासिक करेंट अफेयर्स</p></div>
+    <div class="card"><div class="emoji">🎥</div><h3>Video Classes</h3><p>ऑनलाइन वीडियो कक्षाएँ</p></div>
+  </div>
+</section>
+
+<section class="container" id="test">
+  <div class="heading">
+    <h2>Online Test</h2>
+    <p>अपनी तैयारी का मूल्यांकन करें</p>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="emoji">📝</div><h3>Practice Test</h3><p>विषयवार अभ्यास प्रश्न</p></div>
+    <div class="card"><div class="emoji">🏆</div><h3>Leaderboard</h3><p>अपनी रैंक और प्रदर्शन देखें</p></div>
+  </div>
+</section>
+
+<section class="container" id="about">
+  <div class="heading"><h2>About CG Rankers</h2></div>
+  <div class="notice">
+    CG Rankers एक ऑनलाइन शिक्षा प्लेटफॉर्म है। हमारा उद्देश्य प्रतियोगी परीक्षाओं की तैयारी करने वाले विद्यार्थियों को अध्ययन सामग्री, अभ्यास प्रश्न और परीक्षा संबंधी संसाधन उपलब्ध कराना है।
+  </div>
+</section>
+
+<section class="container" id="login">
+  <div class="heading">
+    <h2>Student Login / Register</h2>
+    <p>विद्यार्थी अकाउंट की सुविधा जल्द जोड़ी जाएगी।</p>
+  </div>
+  <div class="card">
+    <div class="emoji">👨‍🎓</div>
+    <h3>Student Portal</h3>
+    <p>Login और Registration सिस्टम अगले चरण में जोड़ा जाएगा।</p>
+  </div>
+</section>
+
+<footer>
+  <h2>CG RANKERS</h2>
+  <p>Learn Today, Lead Tomorrow</p>
+  <p>© 2026 CG Rankers. All Rights Reserved.</p>
+</footer>
+
 </body>
 </html>
