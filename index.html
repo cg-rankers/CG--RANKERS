@@ -152,6 +152,87 @@ nav{justify-content:center}
   <p>Learn Today, Lead Tomorrow</p>
   <p>© 2026 CG Rankers. All Rights Reserved.</p>
 </footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+// Firebase Configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyBTudNCbJ8jv_DBO9Qn7zFU2NRP-nicJTo",
+  authDomain: "cg-rankers.firebaseapp.com",
+  projectId: "cg-rankers",
+  storageBucket: "cg-rankers.firebasestorage.app",
+  messagingSenderId: "433866067336",
+  appId: "1:433866067336:web:3e8f8156703315ee46be3d",
+  measurementId: "G-Z0L6CCTLS7"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+function showMessage(message) {
+  document.getElementById("authMessage").textContent = message;
+}
+
+// Register
+window.registerUser = async function () {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    showMessage("Email और Password दोनों भरें।");
+    return;
+  }
+
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    showMessage("Registration सफल हुआ!");
+  } catch (error) {
+    showMessage("त्रुटि: " + error.message);
+  }
+};
+
+// Login
+window.loginUser = async function () {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    showMessage("Email और Password दोनों भरें।");
+    return;
+  }
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    showMessage("Login सफल हुआ!");
+  } catch (error) {
+    showMessage("त्रुटि: " + error.message);
+  }
+};
+
+// Logout
+window.logoutUser = async function () {
+  try {
+    await signOut(auth);
+    showMessage("आप Logout हो गए हैं।");
+  } catch (error) {
+    showMessage("त्रुटि: " + error.message);
+  }
+};
+
+// Login status
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    showMessage("आप लॉगिन हैं: " + user.email);
+  }
+});
+</script>
 </body>
 </html>
