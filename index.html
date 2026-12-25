@@ -278,12 +278,20 @@ onAuthStateChanged(auth, (user) => {
     loginSection.style.display = "none";
     dashboard.style.display = "block";
 
-    document.getElementById("studentEmail").textContent = user.email;
-  } else {
-    loginSection.style.display = "block";
-    dashboard.style.display = "none";
-  }
-});
+document.getElementById("studentEmail").textContent = user.email;
+
+  document.querySelectorAll("header, #home, #courses, #notes, #test, #about, footer").forEach(section => {
+    section.style.display = "none";
+  });
+
+} else {
+  loginSection.style.display = "block";
+  dashboard.style.display = "none";
+
+  document.querySelectorAll("header, #home, #courses, #notes, #test, #about, footer").forEach(section => {
+    section.style.display = "";
+  });
+}
 </script>
 </body>
 </html>
