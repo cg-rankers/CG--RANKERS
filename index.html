@@ -3,44 +3,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CG Rankers - Online Learning Platform</title>
+<title>CG Rankers | Student Learning Platform</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#f4f7fc;color:#172b4d}
-header{background:#102a43;color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+body{font-family:Arial,sans-serif;background:#f3f6fc;color:#172b4d}
+header{
+ background:#102a43;color:white;padding:15px 5%;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;position:sticky;top:0;z-index:100
+}
 .logo{font-size:25px;font-weight:bold;color:#f4b942}
 nav{display:flex;gap:18px;flex-wrap:wrap}
 nav a{color:white;text-decoration:none;font-size:14px}
 nav a:hover{color:#f4b942}
-.login{background:#f4b942;color:#102a43;padding:11px 18px;border-radius:6px;text-decoration:none;font-weight:bold}
-.hero{background:linear-gradient(120deg,#102a43,#1769aa);color:white;text-align:center;padding:85px 20px}
+.auth-area{position:relative}
+.login-btn,.main-btn{
+ border:0;background:#f4b942;color:#102a43;
+ padding:12px 19px;border-radius:8px;font-weight:bold;
+ cursor:pointer
+}
+.dropdown{
+ display:none;position:absolute;right:0;top:50px;
+ width:min(350px,90vw);background:white;color:#172b4d;
+ padding:20px;border-radius:13px;box-shadow:0 8px 30px #0003;
+ max-height:80vh;overflow-y:auto
+}
+.dropdown.show{display:block}
+.tabs{display:flex;gap:8px;margin:15px 0}
+.tab{
+ flex:1;padding:11px;border:1px solid #dbe3ef;
+ border-radius:7px;background:#f1f5f9;cursor:pointer
+}
+.tab.active{background:#1769aa;color:white}
+.auth-form{display:none}
+.auth-form.active{display:block}
+input{
+ width:100%;padding:13px;margin:7px 0 12px;
+ border:1px solid #d5deeb;border-radius:7px;font-size:15px
+}
+.auth-form button,.wide-btn{
+ width:100%;padding:13px;border:0;border-radius:7px;
+ background:#1769aa;color:white;font-weight:bold;
+ cursor:pointer;margin-top:8px
+}
+.small{font-size:12px;color:#64748b;line-height:1.6}
+#authMessage{font-size:13px;color:#1769aa;margin-top:12px;line-height:1.6}
+.hero{
+ background:linear-gradient(120deg,#102a43,#1769aa);
+ color:white;text-align:center;padding:85px 20px
+}
 .hero h1{font-size:40px;margin-bottom:15px}
-.hero p{font-size:17px;line-height:1.8}
-.btn{display:inline-block;margin:20px 7px 0;padding:13px 24px;border-radius:7px;text-decoration:none;font-weight:bold;background:#f4b942;color:#102a43}
-.btn2{background:white;color:#1769aa}
-.container{max-width:1100px;margin:55px auto;padding:0 18px;scroll-margin-top:20px}
+.hero p{line-height:1.9}
+.hero .main-btn{display:inline-block;margin:20px 5px;text-decoration:none}
+.container{max-width:1100px;margin:55px auto;padding:0 18px}
 .heading{text-align:center;margin-bottom:30px}
 .heading h2{font-size:28px}
 .heading p{color:#64748b;margin-top:9px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
-.card{background:white;padding:25px 18px;text-align:center;border-radius:12px;box-shadow:0 4px 16px #0000000d;border:1px solid #e8edf5}
+.card{
+ background:white;padding:25px 18px;text-align:center;
+ border-radius:13px;box-shadow:0 4px 18px #0000000d;
+ border:1px solid #e8edf5
+}
+.card h3{margin:13px 0 8px}
+.card p{font-size:14px;color:#64748b;line-height:1.7}
 .emoji{font-size:38px}
-.card h3{margin:14px 0 8px}
-.card p{color:#64748b;font-size:14px;line-height:1.7}
-.card a{display:inline-block;margin-top:15px;color:#1769aa;font-weight:bold;text-decoration:none}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-top:30px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
 .stat{background:white;padding:22px;text-align:center;border-radius:10px}
-.stat h2{color:#1769aa;font-size:28px}
+.stat h2{color:#1769aa}
 .stat p{color:#64748b;margin-top:6px}
 .notice{background:#fff8e6;padding:20px;border-left:5px solid #f4b942;border-radius:8px;line-height:1.8}
+#dashboard{display:none}
+.profile{
+ background:linear-gradient(120deg,#102a43,#1769aa);
+ color:white;padding:28px;border-radius:14px;margin-bottom:25px
+}
+.dashboard-card{cursor:pointer;transition:.2s}
+.dashboard-card:hover{transform:translateY(-4px)}
+.logout{
+ background:#dc3545;color:white;border:0;padding:12px 20px;
+ border-radius:7px;cursor:pointer;margin-top:15px
+}
 footer{background:#102a43;color:white;text-align:center;padding:35px 15px;margin-top:50px}
 footer p{margin-top:10px;color:#d8e2ec}
-@media(max-width:600px){
-header{justify-content:center;text-align:center}
-nav{justify-content:center}
-.hero h1{font-size:30px}
+#recaptcha-container{margin:8px 0}
+@media(max-width:700px){
+ header{flex-wrap:wrap}
+ nav{order:3;width:100%;justify-content:center}
+ .logo{font-size:21px}
+ .hero h1{font-size:30px}
+ .dropdown{right:0}
 }
 </style>
 </head>
@@ -48,250 +102,383 @@ nav{justify-content:center}
 <body>
 
 <header>
-  <div class="logo">CG RANKERS</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#courses">Courses</a>
-    <a href="#notes">Notes</a>
-    <a href="#test">Mock Test</a>
-    <a href="#about">About</a>
-  </nav>
-  <a class="login" href="#login">Login / Register</a>
+ <div class="logo">CG RANKERS</div>
+
+ <nav id="mainNav">
+  <a href="#home">Home</a>
+  <a href="#courses">Courses</a>
+  <a href="#notes">Notes</a>
+  <a href="#test">Mock Test</a>
+  <a href="#about">About</a>
+ </nav>
+
+ <div class="auth-area">
+  <button class="login-btn" id="authToggle" onclick="toggleAuth()">
+   Login / Register ▼
+  </button>
+
+  <div class="dropdown" id="authDropdown">
+   <h3 style="text-align:center">Student Account</h3>
+
+   <div class="tabs">
+    <button class="tab active" id="loginTab" onclick="showTab('login')">Login</button>
+    <button class="tab" id="registerTab" onclick="showTab('register')">Register</button>
+   </div>
+
+   <!-- LOGIN -->
+   <div class="auth-form active" id="loginForm">
+
+    <div class="tabs">
+     <button class="tab active" id="emailMode" onclick="showLoginMode('email')">Email</button>
+     <button class="tab" id="mobileMode" onclick="showLoginMode('mobile')">Mobile OTP</button>
+    </div>
+
+    <div id="emailLogin">
+     <input type="email" id="loginEmail" placeholder="Email Address">
+     <input type="password" id="loginPassword" placeholder="Password">
+     <button onclick="loginUser()">Login करें</button>
+    </div>
+
+    <div id="mobileLogin" style="display:none">
+     <input type="tel" id="loginMobile" placeholder="+91 मोबाइल नंबर">
+     <button onclick="sendLoginOTP()">OTP भेजें</button>
+     <input type="text" id="loginOTP" placeholder="OTP दर्ज करें">
+     <button onclick="verifyLoginOTP()">OTP Verify करके Login करें</button>
+    </div>
+
+   </div>
+
+   <!-- REGISTER -->
+   <div class="auth-form" id="registerForm">
+    <input type="text" id="regName" placeholder="पूरा नाम">
+    <input type="email" id="regEmail" placeholder="Email Address">
+    <input type="tel" id="regMobile" placeholder="+91 मोबाइल नंबर">
+    <input type="password" id="regPassword" placeholder="Password (कम से कम 6 अक्षर)">
+    <button class="wide-btn" onclick="registerUser()">Register करें</button>
+
+    <div id="registerOTPBox" style="display:none">
+     <p class="small">आपके मोबाइल पर OTP भेजा गया है। उसे यहाँ भरें।</p>
+     <input type="text" id="registerOTP" placeholder="OTP दर्ज करें">
+     <button class="wide-btn" onclick="verifyRegisterOTP()">OTP Verify करें</button>
+    </div>
+   </div>
+
+   <div id="recaptcha-container"></div>
+   <p id="authMessage"></p>
+  </div>
+ </div>
 </header>
 
+<!-- HOME -->
 <section class="hero" id="home">
-  <h1>Welcome to CG Rankers</h1>
-  <p>Learn Today, Lead Tomorrow</p>
-  <p>प्रतियोगी परीक्षाओं की तैयारी अब एक ही प्लेटफॉर्म पर।</p>
-  <a href="#courses" class="btn">Explore Courses</a>
-  <a href="#login" class="btn btn2">Student Login</a>
+ <h1>Welcome to CG Rankers</h1>
+ <p>Learn Today, Lead Tomorrow</p>
+ <p>प्रतियोगी परीक्षाओं की तैयारी अब एक ही प्लेटफॉर्म पर।</p>
+ <a href="#courses" class="main-btn">Explore Courses</a>
+ <button class="main-btn" onclick="openAuth('login')">Student Login</button>
 </section>
 
 <section class="container">
-  <div class="heading">
-    <h2>Our Platform</h2>
-    <p>आपकी सफलता के लिए जरूरी सुविधाएँ</p>
-  </div>
-  <div class="stats">
-    <div class="stat"><h2>01</h2><p>Online Courses</p></div>
-    <div class="stat"><h2>02</h2><p>Study Materials</p></div>
-    <div class="stat"><h2>03</h2><p>Mock Tests</p></div>
-    <div class="stat"><h2>04</h2><p>Exam Preparation</p></div>
-  </div>
+ <div class="heading">
+  <h2>Our Platform</h2>
+  <p>आपकी सफलता के लिए जरूरी सुविधाएँ</p>
+ </div>
+ <div class="stats">
+  <div class="stat"><h2>01</h2><p>Online Courses</p></div>
+  <div class="stat"><h2>02</h2><p>Study Materials</p></div>
+  <div class="stat"><h2>03</h2><p>Mock Tests</p></div>
+  <div class="stat"><h2>04</h2><p>Exam Preparation</p></div>
+ </div>
 </section>
 
 <section class="container" id="courses">
-  <div class="heading">
-    <h2>Our Courses</h2>
-    <p>अपनी परीक्षा के अनुसार कोर्स चुनें</p>
-  </div>
-  <div class="grid">
-    <div class="card"><div class="emoji">🏛️</div><h3>CGPSC</h3><p>Prelims और Mains की तैयारी</p><a href="#login">Explore →</a></div>
-    <div class="card"><div class="emoji">📚</div><h3>CG Vyapam</h3><p>छत्तीसगढ़ व्यापम परीक्षाएँ</p><a href="#login">Explore →</a></div>
-    <div class="card"><div class="emoji">🚆</div><h3>Railway</h3><p>RRB NTPC और Group D</p><a href="#login">Explore →</a></div>
-    <div class="card"><div class="emoji">🏦</div><h3>Banking</h3><p>IBPS और अन्य बैंकिंग परीक्षाएँ</p><a href="#login">Explore →</a></div>
-    <div class="card"><div class="emoji">📝</div><h3>SSC</h3><p>SSC और अन्य प्रतियोगी परीक्षाएँ</p><a href="#login">Explore →</a></div>
-  </div>
+ <div class="heading"><h2>Our Courses</h2><p>अपनी परीक्षा के अनुसार कोर्स चुनें</p></div>
+ <div class="grid">
+  <div class="card"><div class="emoji">🏛️</div><h3>CGPSC</h3><p>Prelims और Mains की तैयारी</p></div>
+  <div class="card"><div class="emoji">📚</div><h3>CG Vyapam</h3><p>छत्तीसगढ़ व्यापम परीक्षाएँ</p></div>
+  <div class="card"><div class="emoji">🚆</div><h3>Railway</h3><p>RRB NTPC और Group D</p></div>
+  <div class="card"><div class="emoji">🏦</div><h3>Banking</h3><p>IBPS और अन्य बैंकिंग परीक्षाएँ</p></div>
+  <div class="card"><div class="emoji">📝</div><h3>SSC</h3><p>SSC और अन्य प्रतियोगी परीक्षाएँ</p></div>
+ </div>
 </section>
 
 <section class="container" id="notes">
-  <div class="heading">
-    <h2>Study Materials</h2>
-    <p>पढ़ाई के लिए महत्वपूर्ण संसाधन</p>
-  </div>
-  <div class="grid">
-    <div class="card"><div class="emoji">📖</div><h3>Study Notes</h3><p>PDF और लिखित नोट्स</p></div>
-    <div class="card"><div class="emoji">📰</div><h3>Current Affairs</h3><p>दैनिक और मासिक करेंट अफेयर्स</p></div>
-    <div class="card"><div class="emoji">🎥</div><h3>Video Classes</h3><p>ऑनलाइन वीडियो कक्षाएँ</p></div>
-  </div>
+ <div class="heading"><h2>Study Materials</h2><p>पढ़ाई के लिए महत्वपूर्ण संसाधन</p></div>
+ <div class="grid">
+  <div class="card"><div class="emoji">📖</div><h3>Study Notes</h3><p>PDF और लिखित नोट्स</p></div>
+  <div class="card"><div class="emoji">📰</div><h3>Current Affairs</h3><p>दैनिक और मासिक करेंट अफेयर्स</p></div>
+  <div class="card"><div class="emoji">🎥</div><h3>Video Classes</h3><p>ऑनलाइन वीडियो कक्षाएँ</p></div>
+ </div>
 </section>
 
 <section class="container" id="test">
-  <div class="heading">
-    <h2>Online Test</h2>
-    <p>अपनी तैयारी का मूल्यांकन करें</p>
-  </div>
-  <div class="grid">
-    <div class="card"><div class="emoji">📝</div><h3>Practice Test</h3><p>विषयवार अभ्यास प्रश्न</p></div>
-    <div class="card"><div class="emoji">🏆</div><h3>Leaderboard</h3><p>अपनी रैंक और प्रदर्शन देखें</p></div>
-  </div>
+ <div class="heading"><h2>Online Test</h2><p>अपनी तैयारी का मूल्यांकन करें</p></div>
+ <div class="grid">
+  <div class="card"><div class="emoji">📝</div><h3>Practice Test</h3><p>विषयवार अभ्यास प्रश्न</p></div>
+  <div class="card"><div class="emoji">🏆</div><h3>Leaderboard</h3><p>अपनी रैंक और प्रदर्शन देखें</p></div>
+ </div>
 </section>
 
 <section class="container" id="about">
-  <div class="heading"><h2>About CG Rankers</h2></div>
-  <div class="notice">
-    CG Rankers एक ऑनलाइन शिक्षा प्लेटफॉर्म है। हमारा उद्देश्य प्रतियोगी परीक्षाओं की तैयारी करने वाले विद्यार्थियों को अध्ययन सामग्री, अभ्यास प्रश्न और परीक्षा संबंधी संसाधन उपलब्ध कराना है।
-  </div>
+ <div class="heading"><h2>About CG Rankers</h2></div>
+ <div class="notice">
+  CG Rankers एक ऑनलाइन शिक्षा प्लेटफॉर्म है। हमारा उद्देश्य विद्यार्थियों को अध्ययन सामग्री, अभ्यास प्रश्न और परीक्षा संबंधी संसाधन उपलब्ध कराना है।
+ </div>
 </section>
 
-<section class="container" id="login">
-  <div class="heading">
-    <h2>Student Login / Register</h2>
-    <p>CG Rankers में अपना अकाउंट बनाएँ</p>
-  </div>
-
-  <div class="card auth-card">
-    <h3>विद्यार्थी लॉगिन</h3>
-
-    <input type="email" id="email" placeholder="अपना Email लिखें">
-
-    <input type="password" id="password" placeholder="Password लिखें">
-
-    <button onclick="registerUser()">Register करें</button>
-
-    <button onclick="loginUser()">Login करें</button>
-
-    <button onclick="logoutUser()">Logout करें</button>
-
-    <p id="authMessage"></p>
-  </div>
-</section>
 <!-- STUDENT DASHBOARD -->
-<section class="container" id="dashboard" style="display:none;">
-  <div class="heading">
-    <h2>Student Dashboard</h2>
-    <p>CG Rankers में आपका स्वागत है!</p>
-  </div>
+<section class="container" id="dashboard">
+ <div class="profile">
+  <h2>👨‍🎓 Student Dashboard</h2>
+  <p>CG Rankers में आपका स्वागत है!</p>
+  <p id="studentName" style="margin-top:12px"></p>
+  <p id="studentEmail"></p>
+  <button class="logout" onclick="logoutUser()">Logout करें</button>
+ </div>
 
-  <div class="card">
-    <h3>👨‍🎓 Student Profile</h3>
-    <p id="studentEmail">Student Email</p>
-    <button onclick="logoutUser()" style="margin-top:15px;">
-  Logout करें
-</button>
-  </div>
+ <div class="heading"><h2>My Learning</h2><p>अपनी पढ़ाई यहाँ से शुरू करें</p></div>
 
-  <div class="grid">
-    <div class="card">
-      <div class="emoji">📚</div>
-      <h3>My Courses</h3>
-      <p>अपने सभी Courses देखें।</p>
-    </div>
-
-    <div class="card">
-      <div class="emoji">📄</div>
-      <h3>PDF Notes</h3>
-      <p>अध्ययन सामग्री पढ़ें।</p>
-    </div>
-
-    <div class="card">
-      <div class="emoji">📝</div>
-      <h3>Mock Tests</h3>
-      <p>ऑनलाइन अभ्यास परीक्षा दें।</p>
-    </div>
-
-    <div class="card">
-      <div class="emoji">🏆</div>
-      <h3>My Results</h3>
-      <p>अपना परीक्षा परिणाम देखें।</p>
-    </div>
-  </div>
-
-  <button onclick="logoutUser()">Logout</button>
+ <div class="grid">
+  <div class="card dashboard-card"><div class="emoji">📚</div><h3>My Courses</h3><p>अपने सभी Courses देखें।</p></div>
+  <div class="card dashboard-card"><div class="emoji">📄</div><h3>PDF Notes</h3><p>अध्ययन सामग्री पढ़ें।</p></div>
+  <div class="card dashboard-card"><div class="emoji">📝</div><h3>Mock Tests</h3><p>ऑनलाइन अभ्यास परीक्षा दें।</p></div>
+  <div class="card dashboard-card"><div class="emoji">🏆</div><h3>My Results</h3><p>अपना परीक्षा परिणाम देखें।</p></div>
+  <div class="card dashboard-card"><div class="emoji">📰</div><h3>Current Affairs</h3><p>दैनिक करेंट अफेयर्स पढ़ें।</p></div>
+  <div class="card dashboard-card"><div class="emoji">🔔</div><h3>Notifications</h3><p>नए अपडेट देखें।</p></div>
+ </div>
 </section>
-<footer>
-  <h2>CG RANKERS</h2>
-  <p>Learn Today, Lead Tomorrow</p>
-  <p>© 2026 CG Rankers. All Rights Reserved.</p>
+
+<footer id="footer">
+ <h2>CG RANKERS</h2>
+ <p>Learn Today, Lead Tomorrow</p>
+ <p>© 2026 CG Rankers. All Rights Reserved.</p>
 </footer>
+
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
 import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ signOut,
+ onAuthStateChanged,
+ updateProfile,
+ RecaptchaVerifier,
+ signInWithPhoneNumber,
+ linkWithPhoneNumber
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-
-// Firebase Configuration
+  
 const firebaseConfig = {
-  apiKey: "AIzaSyBTudNCbJ8jv_DBO9Qn7zFU2NRP-nicJTo",
-  authDomain: "cg-rankers.firebaseapp.com",
-  projectId: "cg-rankers",
-  storageBucket: "cg-rankers.firebasestorage.app",
-  messagingSenderId: "433866067336",
-  appId: "1:433866067336:web:3e8f8156703315ee46be3d",
-  measurementId: "G-Z0L6CCTLS7"
+ apiKey: "AIzaSyBTudNCbJ8jv_DBO9Qn7zFU2NRP-nicJTo",
+ authDomain: "cg-rankers.firebaseapp.com",
+ projectId: "cg-rankers",
+ storageBucket: "cg-rankers.firebasestorage.app",
+ messagingSenderId: "433866067336",
+ appId: "1:433866067336:web:3e8f8156703315ee46be3d",
+ measurementId: "G-Z0L6CCTLS7"
 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-function showMessage(message) {
-  document.getElementById("authMessage").textContent = message;
+let confirmationResult = null;
+let recaptchaVerifier = null;
+let registrationPending = false;
+
+function message(text){
+ document.getElementById("authMessage").textContent = text;
 }
 
-// Register
-window.registerUser = async function () {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (!email || !password) {
-    showMessage("Email और Password दोनों भरें।");
-    return;
-  }
-
-  try {
-    await createUserWithEmailAndPassword(auth, email, password);
-    showMessage("Registration सफल हुआ!");
-  } catch (error) {
-    showMessage("त्रुटि: " + error.message);
-  }
+window.toggleAuth = function(){
+ document.getElementById("authDropdown").classList.toggle("show");
 };
 
-// Login
-window.loginUser = async function () {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (!email || !password) {
-    showMessage("Email और Password दोनों भरें।");
-    return;
-  }
-
-  try {
-    await signInWithEmailAndPassword(auth, email, password);
-    showMessage("Login सफल हुआ!");
-  } catch (error) {
-    showMessage("त्रुटि: " + error.message);
-  }
+window.openAuth = function(tab){
+ document.getElementById("authDropdown").classList.add("show");
+ window.showTab(tab);
 };
 
-// Logout
-window.logoutUser = async function () {
-  try {
-    await signOut(auth);
-    showMessage("आप Logout हो गए हैं।");
-  } catch (error) {
-    showMessage("त्रुटि: " + error.message);
-  }
+window.showTab = function(tab){
+ document.getElementById("loginForm").classList.toggle("active",tab==="login");
+ document.getElementById("registerForm").classList.toggle("active",tab==="register");
+ document.getElementById("loginTab").classList.toggle("active",tab==="login");
+ document.getElementById("registerTab").classList.toggle("active",tab==="register");
+ message("");
 };
 
-// Login status
-onAuthStateChanged(auth, (user) => {
-  const loginSection = document.getElementById("login");
-  const dashboard = document.getElementById("dashboard");
+window.showLoginMode = function(mode){
+ document.getElementById("emailLogin").style.display=mode==="email"?"block":"none";
+ document.getElementById("mobileLogin").style.display=mode==="mobile"?"block":"none";
+ document.getElementById("emailMode").classList.toggle("active",mode==="email");
+ document.getElementById("mobileMode").classList.toggle("active",mode==="mobile");
+ message("");
+};
 
-  if (user) {
-    loginSection.style.display = "none";
-    dashboard.style.display = "block";
-
-document.getElementById("studentEmail").textContent = user.email;
-
-  document.querySelectorAll("header, #home, #courses, #notes, #test, #about, footer").forEach(section => {
-    section.style.display = "none";
-  });
-
-} else {
-  loginSection.style.display = "block";
-  dashboard.style.display = "none";
-
-  document.querySelectorAll("header, #home, #courses, #notes, #test, #about, footer").forEach(section => {
-    section.style.display = "";
-  });
+async function getVerifier(){
+ if(recaptchaVerifier){
+  recaptchaVerifier.clear();
+  recaptchaVerifier=null;
+ }
+ recaptchaVerifier=new RecaptchaVerifier(auth,"recaptcha-container",{
+  size:"invisible"
+ });
+ return recaptchaVerifier;
 }
+
+// EMAIL REGISTRATION + MOBILE VERIFICATION
+window.registerUser = async function(){
+ const name=document.getElementById("regName").value.trim();
+ const email=document.getElementById("regEmail").value.trim();
+ const mobile=document.getElementById("regMobile").value.trim();
+ const password=document.getElementById("regPassword").value;
+
+ if(!name||!email||!mobile||!password){
+  message("सभी जानकारी भरें।");
+  return;
+ }
+ if(password.length<6){
+  message("Password कम से कम 6 अक्षर का होना चाहिए।");
+  return;
+ }
+ if(!/^\+[1-9]\d{7,14}$/.test(mobile)){
+  message("मोबाइल नंबर +91 के साथ लिखें। उदाहरण: +919876543210");
+  return;
+ }
+
+ try{
+  registrationPending=true;
+  const result=await createUserWithEmailAndPassword(auth,email,password);
+  await updateProfile(result.user,{displayName:name});
+
+  const verifier=await getVerifier();
+  confirmationResult=await linkWithPhoneNumber(result.user,mobile,verifier);
+
+  document.getElementById("registerOTPBox").style.display="block";
+  message("मोबाइल पर OTP भेज दिया गया है। OTP भरकर Verify करें।");
+ }catch(error){
+  registrationPending=false;
+  message("त्रुटि: "+error.message);
+ }
+};
+
+// VERIFY REGISTRATION OTP
+window.verifyRegisterOTP = async function(){
+ const otp=document.getElementById("registerOTP").value.trim();
+ if(!otp||!confirmationResult){
+  message("पहले OTP भेजें और फिर OTP भरें।");
+  return;
+ }
+ try{
+  await confirmationResult.confirm(otp);
+  registrationPending=false;
+  message("Registration और मोबाइल सत्यापन सफल!");
+  showDashboard(auth.currentUser);
+ }catch(error){
+  message("OTP त्रुटि: "+error.message);
+ }
+};
+
+// EMAIL LOGIN
+window.loginUser = async function(){
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+
+ if(!email||!password){
+  message("Email और Password भरें।");
+  return;
+ }
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+  message("Login सफल!");
+ }catch(error){
+  message("Login त्रुटि: "+error.message);
+ }
+};
+
+// MOBILE LOGIN OTP
+window.sendLoginOTP = async function(){
+ const mobile=document.getElementById("loginMobile").value.trim();
+
+ if(!/^\+[1-9]\d{7,14}$/.test(mobile)){
+  message("मोबाइल नंबर +91 के साथ लिखें।");
+  return;
+ }
+
+ try{
+  const verifier=await getVerifier();
+  confirmationResult=await signInWithPhoneNumber(auth,mobile,verifier);
+  message("OTP भेज दिया गया है।");
+ }catch(error){
+  message("OTP भेजने में त्रुटि: "+error.message);
+ }
+};
+
+window.verifyLoginOTP = async function(){
+ const otp=document.getElementById("loginOTP").value.trim();
+
+ if(!otp||!confirmationResult){
+  message("पहले OTP भेजें।");
+  return;
+ }
+ try{
+  await confirmationResult.confirm(otp);
+  message("मोबाइल Login सफल!");
+ }catch(error){
+  message("OTP त्रुटि: "+error.message);
+ }
+};
+
+// LOGOUT
+window.logoutUser = async function(){
+ try{
+  await signOut(auth);
+  message("आप Logout हो गए हैं।");
+  document.getElementById("authDropdown").classList.remove("show");
+ }catch(error){
+  message("त्रुटि: "+error.message);
+ }
+};
+
+// DASHBOARD
+function showDashboard(user){
+ document.getElementById("home").style.display="none";
+ document.querySelectorAll(
+  "body > .container, #footer"
+ ).forEach(el=>el.style.display="none");
+
+ document.getElementById("dashboard").style.display="block";
+ document.getElementById("mainNav").style.display="none";
+ document.getElementById("authDropdown").classList.remove("show");
+ document.getElementById("authToggle").textContent="Logout";
+ document.getElementById("authToggle").onclick=window.logoutUser;
+
+ document.getElementById("studentName").textContent=
+  "नाम: "+(user.displayName||"विद्यार्थी");
+ document.getElementById("studentEmail").textContent=
+  "Email: "+(user.email||user.phoneNumber||"");
+}
+
+function showHome(){
+ document.getElementById("home").style.display="block";
+ document.querySelectorAll(
+  "body > .container, #footer"
+ ).forEach(el=>el.style.display="");
+
+ document.getElementById("dashboard").style.display="none";
+ document.getElementById("mainNav").style.display="flex";
+ document.getElementById("authToggle").textContent="Login / Register ▼";
+ document.getElementById("authToggle").onclick=window.toggleAuth;
+}
+
+onAuthStateChanged(auth,(user)=>{
+ if(user&&!registrationPending){
+  showDashboard(user);
+ }else if(!user){
+  showHome();
+ }
+});
 </script>
+
 </body>
 </html>
