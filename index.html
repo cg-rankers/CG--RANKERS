@@ -127,12 +127,23 @@ nav{justify-content:center}
 <section class="container" id="login">
   <div class="heading">
     <h2>Student Login / Register</h2>
-    <p>विद्यार्थी अकाउंट की सुविधा जल्द जोड़ी जाएगी।</p>
+    <p>CG Rankers में अपना अकाउंट बनाएँ</p>
   </div>
-  <div class="card">
-    <div class="emoji">👨‍🎓</div>
-    <h3>Student Portal</h3>
-    <p>Login और Registration सिस्टम अगले चरण में जोड़ा जाएगा।</p>
+
+  <div class="card auth-card">
+    <h3>विद्यार्थी लॉगिन</h3>
+
+    <input type="email" id="email" placeholder="अपना Email लिखें">
+
+    <input type="password" id="password" placeholder="Password लिखें">
+
+    <button onclick="registerUser()">Register करें</button>
+
+    <button onclick="loginUser()">Login करें</button>
+
+    <button onclick="logoutUser()">Logout करें</button>
+
+    <p id="authMessage"></p>
   </div>
 </section>
 
