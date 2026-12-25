@@ -256,7 +256,11 @@ footer p{margin-top:10px;color:#d8e2ec}
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-
+import {
+ getFirestore,
+ collection,
+ getDocs
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 import {
  getAuth,
  createUserWithEmailAndPassword,
@@ -285,7 +289,7 @@ const auth = getAuth(app);
 let confirmationResult = null;
 let recaptchaVerifier = null;
 let registrationPending = false;
-
+const db = getFirestore(app);
 function message(text){
  document.getElementById("authMessage").textContent = text;
 }
