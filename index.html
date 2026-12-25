@@ -268,8 +268,17 @@ window.logoutUser = async function () {
 
 // Login status
 onAuthStateChanged(auth, (user) => {
+  const loginSection = document.getElementById("login");
+  const dashboard = document.getElementById("dashboard");
+
   if (user) {
-    showMessage("आप लॉगिन हैं: " + user.email);
+    loginSection.style.display = "none";
+    dashboard.style.display = "block";
+
+    document.getElementById("studentEmail").textContent = user.email;
+  } else {
+    loginSection.style.display = "block";
+    dashboard.style.display = "none";
   }
 });
 </script>
